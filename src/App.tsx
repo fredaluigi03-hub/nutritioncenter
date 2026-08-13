@@ -10,6 +10,7 @@ import { ResultsPage } from "./pages/ResultsPage";
 import { CheckoutPage } from "./pages/CheckoutPage";
 import { ChiSiamoPage } from "./pages/ChiSiamoPage";
 import { BookingPage } from "./pages/BookingPage";
+import { AccountPage } from "./pages/AccountPage";
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
         <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="/chi-siamo" element={<ChiSiamoPage />} />
         <Route path="/prenota" element={<BookingPage />} />
+        <Route path="/account" element={<AccountPage />} />
       </Routes>
       <Footer />
     </BrowserRouter>
