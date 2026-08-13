@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { ALL_SLOTS, getAvailableSlots, getBookedSlots, isPastDay, isSunday } from "./booking";
+import { ALL_SLOTS, getAvailableSlots, getBookedSlots, isPastDay, isSunday, toDateKey } from "./booking";
 
 describe("booking", () => {
   it("isSunday detects Sunday", () => {
@@ -50,5 +50,17 @@ describe("booking", () => {
     expect(!isSunday(date)).toBe(true);
     expect(!isPastDay(date)).toBe(true);
     expect(available.length).toBeGreaterThan(0);
+  });
+
+  it("toDateKey returns the exact local-calendar-day string, not a UTC-shifted one", () => {
+    // Construct a Date via local-time components (like `new Date(year, monthIndex, day)`),
+    // which is how the app builds the calendar's selected Date — no UTC parsing involved.
+    // In positive-UTC timezones, a naive `toISOString().slice(0, 10)` would roll this back
+    // one day; toDateKey must not.
+    const localMidnight = new Date(2026, 7, 20); // 20 Aug 2026, local midnight (month is 0-indexed)
+    expect(toDateKey(localMidnight)).toBe("2026-08-20");
+
+    const anotherDay = new Date(2026, 0, 1); // 1 Jan 2026, local midnight
+    expect(toDateKey(anotherDay)).toBe("2026-01-01");
   });
 });

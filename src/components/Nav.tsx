@@ -7,6 +7,7 @@ import { SectionLink } from "./SectionLink";
 import { CartDrawer } from "./CartDrawer";
 import { AuthDropdown } from "./AuthDropdown";
 import { useCartStore } from "../store/cartStore";
+import { useAuthStore } from "../store/authStore";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -14,6 +15,7 @@ export function Nav() {
   const [cartOpen, setCartOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const cartCount = useCartStore((s) => s.totalItems());
+  const { user, loginDemo } = useAuthStore();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -142,13 +144,25 @@ export function Nav() {
                 >
                   Prenota
                 </Link>
-                <Link
-                  to="/account"
-                  onClick={() => setOpen(false)}
-                  className="flex-1 rounded-full border border-white/15 px-4 py-2 text-center font-sans text-sm text-offwhite"
-                >
-                  Account
-                </Link>
+                {user ? (
+                  <Link
+                    to="/account"
+                    onClick={() => setOpen(false)}
+                    className="flex-1 rounded-full border border-white/15 px-4 py-2 text-center font-sans text-sm text-offwhite"
+                  >
+                    Account
+                  </Link>
+                ) : (
+                  <button
+                    onClick={() => {
+                      loginDemo();
+                      setOpen(false);
+                    }}
+                    className="flex-1 rounded-full border border-white/15 px-4 py-2 text-center font-sans text-sm text-offwhite"
+                  >
+                    Account Demo
+                  </button>
+                )}
               </li>
             </ul>
           </motion.div>

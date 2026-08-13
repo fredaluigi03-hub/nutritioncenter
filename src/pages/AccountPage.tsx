@@ -1,5 +1,5 @@
 import { Link, Navigate } from "react-router-dom";
-import { format } from "date-fns";
+import { format, parseISO } from "date-fns";
 import { Calendar, Package } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { useAuthStore } from "../store/authStore";
@@ -39,7 +39,7 @@ export function AccountPage() {
             {bookings.map((b) => (
               <li key={b.id} className="rounded-xl border border-gold/20 bg-navy-deep p-4 text-sm">
                 <p className="text-offwhite">
-                  {format(new Date(b.date), "dd/MM/yyyy")} — {b.time}
+                  {format(parseISO(b.date), "dd/MM/yyyy")} — {b.time}
                 </p>
                 <p className="mt-1 text-muted">{b.goal}</p>
               </li>

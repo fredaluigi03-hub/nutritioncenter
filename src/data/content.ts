@@ -33,7 +33,7 @@ export const hero = {
   headline: "Il metodo professionale per aumentare massa muscolare e migliorare le performance atletiche",
   sub: "In un mondo pieno di soluzioni improvvisate, Elite Nutrition Center nasce per chi vuole un percorso reale e professionale.",
   ctaPrimary: { label: "Inizia ora", href: "#pacchetti" },
-  ctaSecondary: { label: "Prenota una consulenza", href: "#contatti" },
+  ctaSecondary: { label: "Prenota una consulenza", href: "/prenota" },
   stats: [
     { value: "500+", label: "percorsi seguiti", suffix: "" },
     { value: "4.9", label: "recensioni clienti", suffix: "/5" },

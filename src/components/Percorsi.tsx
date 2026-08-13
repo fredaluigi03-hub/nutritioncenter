@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Reveal } from "./Reveal";
 import { PathCard } from "./PathCard";
 import { paths } from "../data/content";
@@ -22,12 +23,12 @@ export function Percorsi() {
       </div>
 
       <Reveal variant="fade-up" delay={0.1} className="mt-10 text-center">
-        <a
-          href="#contatti"
+        <Link
+          to="/prenota"
           className="inline-block rounded-full bg-teal px-7 py-3.5 font-sans text-sm font-semibold text-navy-deep transition-all hover:bg-teal-glow hover:shadow-[0_0_32px_rgba(94,235,212,0.55)]"
         >
           Prenota una consulenza gratuita
-        </a>
+        </Link>
         <p className="mt-3 text-xs text-muted">*Dati indicativi, non garanzia di risultato individuale.</p>
       </Reveal>
     </section>

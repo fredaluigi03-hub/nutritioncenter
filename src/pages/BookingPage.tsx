@@ -9,6 +9,7 @@ import { BookingForm } from "../components/booking/BookingForm";
 import { BookingSummary } from "../components/booking/BookingSummary";
 import type { BookingFormValues } from "../lib/bookingSchema";
 import { useAuthStore } from "../store/authStore";
+import { toDateKey } from "../lib/booking";
 
 type Step = 1 | 2 | 3 | 4;
 
@@ -35,7 +36,7 @@ export function BookingPage() {
     if (!date || !time || !values) return;
     addBooking({
       id: crypto.randomUUID(),
-      date: date.toISOString().slice(0, 10),
+      date: toDateKey(date),
       time,
       firstName: values.firstName,
       lastName: values.lastName,

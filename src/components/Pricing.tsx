@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
+import { Check, ShoppingCart } from "lucide-react";
+import { useState } from "react";
 import { Reveal, RevealStagger, staggerItem } from "./Reveal";
 import { packages } from "../data/content";
 import { useCartStore } from "../store/cartStore";
@@ -7,6 +8,16 @@ import { getProductBySlug } from "../data/products";
 
 export function Pricing() {
   const addItem = useCartStore((s) => s.addItem);
+  const [added, setAdded] = useState<Record<string, boolean>>({});
+
+  function handleAdd(pkgId: string) {
+    const product = getProductBySlug(pkgId);
+    if (!product) return;
+    addItem(product);
+    setAdded((prev) => ({ ...prev, [pkgId]: true }));
+    setTimeout(() => setAdded((prev) => ({ ...prev, [pkgId]: false })), 1600);
+  }
+
   return (
     <section id="pacchetti" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-24 lg:px-10 lg:py-32">
       <Reveal variant="fade-right" className="mx-auto mb-14 max-w-2xl text-center">
@@ -48,17 +59,22 @@ export function Pricing() {
               ))}
             </ul>
             <button
-              onClick={() => {
-                const product = getProductBySlug(pkg.id);
-                if (product) addItem(product);
-              }}
-              className={`mt-8 rounded-full px-6 py-3 text-center font-sans text-sm font-semibold transition-all ${
+              onClick={() => handleAdd(pkg.id)}
+              className={`mt-8 inline-flex items-center justify-center gap-1.5 rounded-full px-6 py-3 text-center font-sans text-sm font-semibold transition-all ${
                 pkg.featured
                   ? "bg-teal text-navy-deep hover:bg-teal-glow hover:shadow-[0_0_28px_rgba(94,235,212,0.5)]"
                   : "border border-white/15 text-offwhite hover:border-teal/60 hover:text-teal-glow"
               }`}
             >
-              Acquista {pkg.name.replace("Pacchetto ", "")}
+              {added[pkg.id] ? (
+                <>
+                  <Check size={16} /> Aggiunto
+                </>
+              ) : (
+                <>
+                  <ShoppingCart size={16} /> Acquista {pkg.name.replace("Pacchetto ", "")}
+                </>
+              )}
             </button>
           </motion.div>
         ))}

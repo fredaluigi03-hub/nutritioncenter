@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { hero, nutritionist } from "../data/content";
 import { HeroSilhouette } from "./HeroSilhouette";
 import { useTilt } from "../hooks/useTilt";
@@ -55,12 +56,12 @@ export function Hero() {
             >
               {hero.ctaPrimary.label}
             </a>
-            <a
-              href={hero.ctaSecondary.href}
+            <Link
+              to={hero.ctaSecondary.href}
               className="rounded-full border border-white/15 px-7 py-3.5 font-sans text-sm font-semibold text-offwhite transition-colors hover:border-teal/60 hover:text-teal-glow"
             >
               {hero.ctaSecondary.label}
-            </a>
+            </Link>
           </motion.div>
 
           <motion.div
