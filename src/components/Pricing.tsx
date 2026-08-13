@@ -2,8 +2,11 @@ import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { Reveal, RevealStagger, staggerItem } from "./Reveal";
 import { packages } from "../data/content";
+import { useCartStore } from "../store/cartStore";
+import { getProductBySlug } from "../data/products";
 
 export function Pricing() {
+  const addItem = useCartStore((s) => s.addItem);
   return (
     <section id="pacchetti" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-24 lg:px-10 lg:py-32">
       <Reveal variant="fade-right" className="mx-auto mb-14 max-w-2xl text-center">
@@ -44,8 +47,11 @@ export function Pricing() {
                 </li>
               ))}
             </ul>
-            <a
-              href="#contatti"
+            <button
+              onClick={() => {
+                const product = getProductBySlug(pkg.id);
+                if (product) addItem(product);
+              }}
               className={`mt-8 rounded-full px-6 py-3 text-center font-sans text-sm font-semibold transition-all ${
                 pkg.featured
                   ? "bg-teal text-navy-deep hover:bg-teal-glow hover:shadow-[0_0_28px_rgba(94,235,212,0.5)]"
@@ -53,7 +59,7 @@ export function Pricing() {
               }`}
             >
               Acquista {pkg.name.replace("Pacchetto ", "")}
-            </a>
+            </button>
           </motion.div>
         ))}
       </RevealStagger>
