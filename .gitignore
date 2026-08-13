@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# scratch workspace for superpowers subagent-driven-development (ledgers, briefs, review packages)
+.superpowers/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
