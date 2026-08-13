@@ -23,3 +23,11 @@ export function YoutubeIcon({ size = 18 }: { size?: number }) {
     </svg>
   );
 }
+
+export function TikTokIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M16.6 5.82c-.9-.88-1.4-2.06-1.4-3.32h-3.1v13.44c0 1.5-1.22 2.72-2.72 2.72a2.72 2.72 0 0 1-2.72-2.72 2.72 2.72 0 0 1 2.72-2.72c.28 0 .55.04.8.12v-3.15a5.8 5.8 0 0 0-.8-.05A5.83 5.83 0 0 0 3.55 15.9a5.83 5.83 0 0 0 5.83 5.82 5.83 5.83 0 0 0 5.83-5.82V9.15a8.7 8.7 0 0 0 4.9 1.5v-3.1c-1.13 0-2.17-.35-3-.94-.2-.14-.38-.3-.55-.47z" />
+    </svg>
+  );
+}

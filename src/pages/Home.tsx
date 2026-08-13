@@ -3,7 +3,6 @@ import { useLocation } from "react-router-dom";
 import { Hero } from "../components/Hero";
 import { Percorsi } from "../components/Percorsi";
 import { Metodo } from "../components/Metodo";
-import { TeamContact } from "../components/TeamContact";
 import { Palestre } from "../components/Palestre";
 import { Gallery } from "../components/Gallery";
 import { Testimonials } from "../components/Testimonials";
@@ -28,7 +27,6 @@ export function Home() {
       <Hero />
       <Percorsi />
       <Metodo />
-      <TeamContact />
       <Palestre />
       <Gallery />
       <Suspense fallback={<div className="h-[600px]" />}>
