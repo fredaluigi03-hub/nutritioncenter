@@ -9,6 +9,7 @@ import { ProductPage } from "./pages/ProductPage";
 import { ResultsPage } from "./pages/ResultsPage";
 import { CheckoutPage } from "./pages/CheckoutPage";
 import { ChiSiamoPage } from "./pages/ChiSiamoPage";
+import { BookingPage } from "./pages/BookingPage";
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
         <Route path="/risultati" element={<ResultsPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="/chi-siamo" element={<ChiSiamoPage />} />
+        <Route path="/prenota" element={<BookingPage />} />
       </Routes>
       <Footer />
     </BrowserRouter>
