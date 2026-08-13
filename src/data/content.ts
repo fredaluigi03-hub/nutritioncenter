@@ -313,5 +313,4 @@ export const nav = [
   { label: "Risultati", id: "risultati" },
   { label: "Chi siamo", id: "chi-siamo" },
   { label: "Shop", id: "shop" },
-  { label: "Contatti", id: "contatti" },
 ];
