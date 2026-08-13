@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
@@ -21,6 +21,17 @@ export function CheckoutPage() {
     address: "",
     notes: "",
   });
+
+  // Keep the form in sync if the user logs in (or out) without leaving this page.
+  useEffect(() => {
+    setForm((f) => ({
+      ...f,
+      firstName: user?.name ?? "",
+      lastName: user?.surname ?? "",
+      email: user?.email ?? "",
+      phone: user?.phone ?? "",
+    }));
+  }, [user]);
 
   if (items.length === 0 && !confirmed) return <Navigate to="/shop" replace />;
 
