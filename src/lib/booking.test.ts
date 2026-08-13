@@ -38,4 +38,17 @@ describe("booking", () => {
   it("getAvailableSlots returns nothing on Sunday", () => {
     expect(getAvailableSlots(new Date("2026-08-16"))).toEqual([]);
   });
+
+  it("getAvailableSlots uses consistent local-time dateKey (regression: timezone fix)", () => {
+    // For a date-string-constructed Date (which parses as UTC midnight),
+    // verify that dateKey derivation (local time) is consistent with isSunday/isPastDay logic.
+    // 2026-09-01 is a Tuesday, not in the past (from 2026-08-13), so should have available slots.
+    const date = new Date("2026-09-01");
+    const available = getAvailableSlots(date);
+    // If timezone inconsistency existed, could return [] when it shouldn't.
+    // Verify it doesn't: a future Tuesday should have some available slots.
+    expect(!isSunday(date)).toBe(true);
+    expect(!isPastDay(date)).toBe(true);
+    expect(available.length).toBeGreaterThan(0);
+  });
 });
