@@ -1,0 +1,41 @@
+import { describe, it, expect } from "vitest";
+import { ALL_SLOTS, getAvailableSlots, getBookedSlots, isPastDay, isSunday } from "./booking";
+
+describe("booking", () => {
+  it("isSunday detects Sunday", () => {
+    expect(isSunday(new Date("2026-08-16"))).toBe(true); // domenica
+    expect(isSunday(new Date("2026-08-15"))).toBe(false); // sabato
+  });
+
+  it("isPastDay detects days before today", () => {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    expect(isPastDay(yesterday)).toBe(true);
+    const future = new Date();
+    future.setDate(future.getDate() + 10);
+    expect(isPastDay(future)).toBe(false);
+  });
+
+  it("getBookedSlots is deterministic for the same date", () => {
+    const a = getBookedSlots("2026-09-01");
+    const b = getBookedSlots("2026-09-01");
+    expect(a).toEqual(b);
+  });
+
+  it("getBookedSlots only returns slots from ALL_SLOTS", () => {
+    const booked = getBookedSlots("2026-09-01");
+    expect(booked.every((s) => ALL_SLOTS.includes(s))).toBe(true);
+  });
+
+  it("getAvailableSlots excludes booked slots and returns only ALL_SLOTS members", () => {
+    const date = new Date("2026-09-01");
+    const available = getAvailableSlots(date);
+    const booked = getBookedSlots("2026-09-01");
+    expect(available.every((s) => !booked.includes(s))).toBe(true);
+    expect(available.every((s) => ALL_SLOTS.includes(s))).toBe(true);
+  });
+
+  it("getAvailableSlots returns nothing on Sunday", () => {
+    expect(getAvailableSlots(new Date("2026-08-16"))).toEqual([]);
+  });
+});
