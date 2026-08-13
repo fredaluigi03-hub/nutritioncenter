@@ -5,6 +5,7 @@ import { Loader } from "./components/Loader";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { Home } from "./pages/Home";
 import { ShopPage } from "./pages/ShopPage";
+import { ProductPage } from "./pages/ProductPage";
 import { ResultsPage } from "./pages/ResultsPage";
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/shop" element={<ShopPage />} />
+        <Route path="/shop/:slug" element={<ProductPage />} />
         <Route path="/risultati" element={<ResultsPage />} />
       </Routes>
       <Footer />
