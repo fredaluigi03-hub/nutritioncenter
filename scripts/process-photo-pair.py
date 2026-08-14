@@ -53,7 +53,10 @@ def process(path):
     cut = remove(im)
     cut = upscale_sharpen(cut, 1.6)
 
-    bbox = cut.getbbox()
+    # bbox su alpha sogliato: getbbox() include anche pixel semi-trasparenti
+    # spuri (rumore del matting), che sballano il centraggio sul canvas
+    alpha = cut.split()[-1]
+    bbox = alpha.point(lambda a: 255 if a > 30 else 0).getbbox()
     if bbox:
         cut = cut.crop(bbox)
 
